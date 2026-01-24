@@ -9,7 +9,14 @@ from app.core.config import settings
 
 def setup_logging() -> None:
     """Setup application logging configuration"""
-    
+    # Force UTF-8 on Windows console (prevents emoji crash)
+    try:
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(encoding="utf-8")
+        if hasattr(sys.stderr, "reconfigure"):
+            sys.stderr.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
     # Create logs directory if it doesn't exist
     log_dir = Path("logs")
     log_dir.mkdir(exist_ok=True)

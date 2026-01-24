@@ -259,7 +259,13 @@ class EmailService:
                 break
         
         # Check for context usage
-        if analysis.additional_context and len(analysis.additional_context) > 10:
+        context=None
+        if getattr(lead, "additional_context", None):
+            context = lead.additional_context
+        elif getattr(analysis, "lead_input", None) and getattr(analysis.lead_input, "additional_context", None):
+            context = analysis.lead_input.additional_context
+            
+        if context and len(context) > 10:
             context_words = analysis.additional_context.split()[:3]
             if any(w.lower() in body_lower for w in context_words):
                 elements.append("Used additional context")
