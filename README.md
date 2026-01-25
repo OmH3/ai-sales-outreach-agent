@@ -90,7 +90,7 @@ if __name__ == "__main__":
 
 ## 🧪 Tech Stack
 
-- **LLM**: Llama 3.1 (70B) via Groq
+- **LLM**: Llama 3.3 (70B) via Groq
 - **Framework**: LangGraph + LangChain
 - **Backend**: FastAPI
 - **Frontend**: Streamlit

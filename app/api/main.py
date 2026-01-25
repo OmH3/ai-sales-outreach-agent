@@ -33,7 +33,7 @@ app = FastAPI(
     description="Intelligent sales outreach automation with lead analysis, email generation, and follow-up strategy",
     version="1.0.0",
     docs_url="/docs",
-    redoc_url="/redoc",
+    redoc_url="/redoc", # will remove this
     lifespan=lifespan,
 )
 
