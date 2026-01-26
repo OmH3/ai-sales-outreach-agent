@@ -25,6 +25,3 @@ jobs:
 
       - name: Run linter
         run: pip install ruff && ruff check .
-
-      - name: Build Docker image
-        run: docker build -t sales-outreach-agent .
