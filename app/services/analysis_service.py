@@ -1,11 +1,10 @@
 """Lead analysis service"""
 
-from typing import Dict, Any, List, Optional
+from typing import List, Optional
 from app.models.lead import LeadInput, LeadAnalysis
-from app.models.analysis import PainPoint, AnalysisResult
 from app.services.llm_service import LLMService
 from app.core.prompts import PromptTemplates
-from app.core.constants import INDUSTRY_PAIN_POINTS, ROLE_PRIORITIES
+from app.core.constants import INDUSTRY_PAIN_POINTS
 from app.utils.logger import get_logger
 import uuid
 from datetime import datetime
@@ -185,15 +184,15 @@ class AnalysisService:
                 for keyword in keywords:
                     if keyword in text_to_check:
                         if signal_type == "funding":
-                            signals.append(f"Recent funding round (growth mode)")
+                            signals.append("Recent funding round (growth mode)")
                         elif signal_type == "hiring":
-                            signals.append(f"Hiring/expanding team (scaling indicator)")
+                            signals.append("Hiring/expanding team (scaling indicator)")
                         elif signal_type == "growth":
-                            signals.append(f"Fast growth phase (likely needs tools)")
+                            signals.append("Fast growth phase (likely needs tools)")
                         elif signal_type == "pain":
-                            signals.append(f"Explicit pain point mentioned")
+                            signals.append("Explicit pain point mentioned")
                         elif signal_type == "timing":
-                            signals.append(f"Time-sensitive need indicated")
+                            signals.append("Time-sensitive need indicated")
                         break
             
             # Check role seniority

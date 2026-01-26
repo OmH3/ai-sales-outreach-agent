@@ -1,6 +1,6 @@
 """Company analyzer tool"""
 
-from typing import Dict, Any
+from typing import Dict, Any, List
 from langchain.tools import BaseTool
 from pydantic import BaseModel, Field
 from app.utils.logger import get_logger

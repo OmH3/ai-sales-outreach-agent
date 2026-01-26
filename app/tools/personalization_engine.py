@@ -1,6 +1,6 @@
 """Personalization engine tool"""
 
-from typing import List, Dict, Any
+from typing import List, Dict
 from langchain.tools import BaseTool
 from pydantic import BaseModel, Field
 from app.utils.logger import get_logger

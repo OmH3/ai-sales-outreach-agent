@@ -1,7 +1,6 @@
 """Email generation endpoints"""
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from typing import Optional
 from pydantic import BaseModel
 
 from app.models.lead import LeadInput, LeadAnalysis

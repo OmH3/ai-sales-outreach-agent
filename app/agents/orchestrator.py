@@ -1,8 +1,8 @@
 """Main orchestrator for sales outreach agent workflow"""
 
-from typing import TypedDict, Annotated, Sequence, Optional, Dict, Any
+from typing import TypedDict, Annotated, Sequence, Optional
 from langgraph.graph import StateGraph, END
-from langchain_core.messages import BaseMessage, HumanMessage, AIMessage, FunctionMessage
+from langchain_core.messages import BaseMessage, HumanMessage, AIMessage
 import operator
 from datetime import datetime
 import uuid
@@ -10,7 +10,7 @@ import uuid
 from app.models.lead import LeadInput, LeadAnalysis
 from app.models.email import EmailOutput
 from app.models.strategy import FollowUpStrategy
-from app.models.analysis import AnalysisResult, LeadScore
+from app.models.analysis import AnalysisResult
 from app.agents.lead_analyzer import LeadAnalyzerAgent
 from app.agents.email_generator import EmailGeneratorAgent
 from app.agents.strategy_planner import StrategyPlannerAgent
@@ -138,7 +138,7 @@ class SalesOrchestrator:
             Updated state
         """
         try:
-            logger.info(f"[EMAIL] Starting email generation")
+            logger.info("[EMAIL] Starting email generation")
             
             if not state.get("lead_analysis"):
                 raise ValueError("Lead analysis required before email generation")
@@ -176,7 +176,7 @@ class SalesOrchestrator:
             Updated state
         """
         try:
-            logger.info(f"[STRATEGY] Starting strategy planning")
+            logger.info("[STRATEGY] Starting strategy planning")
             
             if not state.get("lead_analysis") or not state.get("email_output"):
                 raise ValueError("Analysis and email required before strategy planning")

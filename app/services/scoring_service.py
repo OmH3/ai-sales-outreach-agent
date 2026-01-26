@@ -1,11 +1,11 @@
 """Lead scoring service"""
 
-from typing import Dict, Any, Optional
+from typing import Optional
 from app.models.lead import LeadInput
 from app.models.analysis import LeadScore
 from app.services.llm_service import LLMService
 from app.core.prompts import PromptTemplates
-from app.core.constants import SCORING_WEIGHTS, LeadRole, CompanySize
+from app.core.constants import SCORING_WEIGHTS
 from app.utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -314,9 +314,9 @@ class ScoringService:
             parts.append(f"• Limited decision authority ({lead.role})")
         
         if size >= 1.8:
-            parts.append(f"• Ideal company size for engagement")
+            parts.append("• Ideal company size for engagement")
         elif size >= 1.5:
-            parts.append(f"• Viable company size")
+            parts.append("• Viable company size")
         
         if industry >= 1.8:
             parts.append(f"• Excellent industry fit ({lead.industry})")
@@ -324,9 +324,9 @@ class ScoringService:
             parts.append(f"• Good industry alignment ({lead.industry})")
         
         if intent >= 1.5:
-            parts.append(f"• Strong buying intent signals detected")
+            parts.append("• Strong buying intent signals detected")
         elif intent >= 1.0:
-            parts.append(f"• Moderate intent signals present")
+            parts.append("• Moderate intent signals present")
         
         return "\n".join(parts)
     
@@ -351,7 +351,7 @@ class ScoringService:
         if role >= 2.0:
             strengths.append(f"Senior decision maker ({lead.role})")
         elif role < 1.5:
-            weaknesses.append(f"Limited decision authority")
+            weaknesses.append("Limited decision authority")
         
         # Size
         if size >= 1.8:

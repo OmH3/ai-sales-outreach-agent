@@ -3,7 +3,6 @@
 from typing import Dict, Any
 from langchain.tools import BaseTool
 from pydantic import BaseModel, Field
-from app.core.constants import SCORING_WEIGHTS
 from app.utils.logger import get_logger
 
 logger = get_logger(__name__)

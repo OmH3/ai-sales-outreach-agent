@@ -1,6 +1,6 @@
 """Email generation service"""
 
-from typing import Optional, Dict, Any
+from typing import Optional
 from app.models.lead import LeadInput, LeadAnalysis
 from app.models.email import EmailOutput, EmailVariation
 from app.services.llm_service import LLMService

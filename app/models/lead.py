@@ -1,7 +1,7 @@
 """Lead data models"""
 
 from pydantic import BaseModel, Field, field_validator
-from typing import Optional, Dict, Any
+from typing import Optional, Dict
 from datetime import datetime
 
 
